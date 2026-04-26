@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Tarifa Freelance | ¿Cuánto deberías cobrar?</title>
+<meta name="description" content="Calcula tu tarifa ideal como freelance en minutos. Incluye impuestos, gastos, horas no facturables y comparativa por sector. Gratis, sin registro.">
+<meta property="og:title" content="Calculadora de Tarifa Freelance">
+<meta property="og:description" content="Descubre exactamente cuánto cobrar por tu trabajo freelance. Gratis y sin registro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #161618;
+    --surface2: #1e1e21;
+    --border: #2a2a2e;
+    --accent: #f0e040;
+    --accent2: #e8733a;
+    --text: #f0eeea;
+    --muted: #7a7880;
+    --success: #4ade80;
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* HEADER */
+  header {
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: rgba(240,224,64,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(240,224,64,0.25);
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0.35;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .trust-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    flex-shrink: 0;
+  }
+
+  /* STEPPER */
+  .stepper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .step-nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .step-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s ease;
+  }
+
+  .step-dot.active { background: var(--accent); }
+  .step-dot.done { background: rgba(240,224,64,0.4); }
+
+  .step-panel {
+    display: none;
+    animation: fadeUp 0.35s ease forwards;
+  }
+
+  .step-panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-header {
+    margin-bottom: 32px;
+  }
+
+  .step-number {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .step-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .step-header p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* FORM ELEMENTS */
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  label .hint {
+    font-weight: 300;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  input[type="number"],
+  select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="number"]:focus,
+  select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(240,224,64,0.1);
+  }
+
+  input[type="number"]::placeholder { color: var(--muted); }
+
+  .input-prefix {
+    position: relative;
+  }
+
+  .input-prefix .prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .input-prefix input {
+    padding-left: 30px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* RANGE SLIDER */
+  .range-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .range-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .range-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(240,224,64,0.4);
+    transition: transform 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* SECTOR GRID */
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .sector-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .sector-btn .icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+
+  .sector-btn:hover {
+    border-color: rgba(240,224,64,0.4);
+    background: rgba(240,224,64,0.05);
+  }
+
+  .sector-btn.selected {
+    border-color: var(--accent);
+    background: rgba(240,224,64,0.08);
+    color: var(--accent);
+  }
+
+  /* COUNTRY SELECT */
+  .country-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .country-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+
+  .country-btn:hover { border-color: rgba(240,224,64,0.3); }
+
+  .country-btn.selected {
+    border-color: var(--accent);
+    background: rgba(240,224,64,0.06);
+  }
+
+  /* BUTTONS */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    outline: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0e0e0f;
+    flex: 1;
+  }
+
+  .btn-primary:hover {
+    background: #f8ec50;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(240,224,64,0.25);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-secondary:hover { border-color: var(--text); color: var(--text); }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 16px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* RESULTS */
+  #results {
+    display: none;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .result-hero {
+    background: linear-gradient(135deg, rgba(240,224,64,0.08) 0%, rgba(232,115,58,0.06) 100%);
+    border: 1px solid rgba(240,224,64,0.2);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .result-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .result-rate {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .result-period {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .result-range {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .range-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+  }
+
+  .range-pill .pill-label { color: var(--muted); margin-right: 6px; }
+  .range-pill .pill-val { font-weight: 600; }
+  .range-pill.min .pill-val { color: #f87171; }
+  .range-pill.rec .pill-val { color: var(--accent); }
+  .range-pill.max .pill-val { color: var(--success); }
+
+  .result-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .result-card .card-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .result-card .card-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .result-card .card-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* BREAKDOWN */
+  .breakdown {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .breakdown-title {
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row .label { color: var(--muted); font-weight: 300; }
+  .breakdown-row .val { font-weight: 500; }
+  .breakdown-row.total { background: rgba(240,224,64,0.04); }
+  .breakdown-row.total .label { color: var(--text); font-weight: 500; }
+  .breakdown-row.total .val { color: var(--accent); font-weight: 700; font-size: 1rem; }
+
+  /* SECTOR COMPARISON */
+  .sector-compare {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .sector-compare h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .compare-bar-wrap {
+    margin-bottom: 14px;
+  }
+
+  .compare-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+
+  .compare-bar-label .sector-name { color: var(--muted); }
+  .compare-bar-label .sector-rate { font-weight: 500; }
+
+  .compare-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .compare-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--border);
+    transition: width 1s ease;
+  }
+
+  .compare-bar-fill.yours { background: var(--accent); }
+  .compare-bar-fill.low { background: #f87171; }
+  .compare-bar-fill.mid { background: #94a3b8; }
+  .compare-bar-fill.high { background: var(--success); }
+
+  /* ALERT */
+  .alert {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .alert.warning { background: rgba(232,115,58,0.1); border: 1px solid rgba(232,115,58,0.25); color: #f0a875; }
+  .alert.success { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); color: #6ee7a0; }
+  .alert.info { background: rgba(240,224,64,0.06); border: 1px solid rgba(240,224,64,0.15); color: var(--accent); }
+
+  /* CTA FREEMIUM */
+  .cta-box {
+    background: linear-gradient(135deg, var(--surface2) 0%, rgba(30,30,33,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(240,224,64,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .cta-box p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .cta-features {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .cta-feature {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cta-feature::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+  .email-row {
+    display: flex;
+    gap: 8px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .email-row input[type="email"] {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    outline: none;
+  }
+
+  .email-row input[type="email"]:focus { border-color: var(--accent); }
+  .email-row input[type="email"]::placeholder { color: var(--muted); }
+
+  .btn-cta {
+    background: var(--accent);
+    color: #0e0e0f;
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .btn-cta:hover { background: #f8ec50; }
+
+  .recalculate {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .recalculate button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+
+  .recalculate button:hover { color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 10;
+  }
+
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 20px; }
+    .hero { padding: 48px 20px 32px; }
+    .stepper { padding: 0 20px 80px; }
+    .two-col { grid-template-columns: 1fr; }
+    .sector-grid { grid-template-columns: repeat(2, 1fr); }
+    .country-grid { grid-template-columns: 1fr 1fr; }
+    .result-cards { grid-template-columns: 1fr; }
+    footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+    .email-row { flex-direction: column; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">Tarifa<span>Freelance</span>.es</a>
+  <span class="badge">Gratis · Sin registro</span>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Calculadora profesional</p>
+  <h1>¿Cuánto deberías<br>cobrar <em>realmente</em>?</h1>
+  <p>Calcula tu tarifa ideal en 2 minutos. Incluye impuestos, horas no facturables y comparativa con tu sector.</p>
+  <div class="trust-row">
+    <div class="trust-item"><span class="dot"></span> Sin registro</div>
+    <div class="trust-item"><span class="dot"></span> 100% gratis</div>
+    <div class="trust-item"><span class="dot"></span> Adaptado a España y LATAM</div>
+  </div>
+</section>
+
+<main class="stepper">
+
+  <!-- PROGRESS -->
+  <div class="step-nav" id="stepNav">
+    <div class="step-dot active" id="dot0"></div>
+    <div class="step-dot" id="dot1"></div>
+    <div class="step-dot" id="dot2"></div>
+    <div class="step-dot" id="dot3"></div>
+  </div>
+
+  <!-- STEP 1: País y sector -->
+  <div class="step-panel active" id="step0">
+    <div class="step-header">
+      <p class="step-number">Paso 1 de 4</p>
+      <h2>¿De dónde eres y a qué te dedicas?</h2>
+      <p>El país determina los impuestos y la cuota de autónomo. El sector ajusta la comparativa de mercado.</p>
+    </div>
+
+    <div class="field">
+      <label>País</label>
+      <div class="country-grid" id="countryGrid">
+        <button class="country-btn selected" data-country="es" data-tax="21" data-irpf="15" data-cuota="300" onclick="selectCountry(this)">🇪🇸 España</button>
+        <button class="country-btn" data-country="mx" data-tax="16" data-irpf="10" data-cuota="0" onclick="selectCountry(this)">🇲🇽 México</button>
+        <button class="country-btn" data-country="ar" data-tax="21" data-irpf="9" data-cuota="0" onclick="selectCountry(this)">🇦🇷 Argentina</button>
+        <button class="country-btn" data-country="co" data-tax="19" data-irpf="0" data-cuota="0" onclick="selectCountry(this)">🇨🇴 Colombia</button>
+        <button class="country-btn" data-country="cl" data-tax="19" data-irpf="8" data-cuota="0" onclick="selectCountry(this)">🇨🇱 Chile</button>
+        <button class="country-btn" data-country="other" data-tax="20" data-irpf="10" data-cuota="0" onclick="selectCountry(this)">🌍 Otro país</button>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:28px">
+      <label>Sector profesional</label>
+      <div class="sector-grid" id="sectorGrid">
+        <button class="sector-btn selected" data-sector="dev" data-avg="45" data-min="25" data-max="90" onclick="selectSector(this)"><span class="icon">💻</span>Desarrollo web</button>
+        <button class="sector-btn" data-sector="design" data-avg="35" data-min="20" data-max="70" onclick="selectSector(this)"><span class="icon">🎨</span>Diseño gráfico</button>
+        <button class="sector-btn" data-sector="marketing" data-avg="40" data-min="22" data-max="80" onclick="selectSector(this)"><span class="icon">📈</span>Marketing / SEO</button>
+        <button class="sector-btn" data-sector="copy" data-avg="30" data-min="18" data-max="60" onclick="selectSector(this)"><span class="icon">✍️</span>Copywriting</button>
+        <button class="sector-btn" data-sector="consult" data-avg="60" data-min="35" data-max="120" onclick="selectSector(this)"><span class="icon">🧠</span>Consultoría</button>
+        <button class="sector-btn" data-sector="photo" data-avg="32" data-min="18" data-max="65" onclick="selectSector(this)"><span class="icon">📸</span>Foto / Vídeo</button>
+        <button class="sector-btn" data-sector="translate" data-avg="25" data-min="15" data-max="50" onclick="selectSector(this)"><span class="icon">🌐</span>Traducción</button>
+        <button class="sector-btn" data-sector="finance" data-avg="55" data-min="30" data-max="100" onclick="selectSector(this)"><span class="icon">💰</span>Finanzas / Legal</button>
+        <button class="sector-btn" data-sector="other2" data-avg="35" data-min="20" data-max="70" onclick="selectSector(this)"><span class="icon">⚡</span>Otro</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goStep(1)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Ingresos y gastos -->
+  <div class="step-panel" id="step1">
+    <div class="step-header">
+      <p class="step-number">Paso 2 de 4</p>
+      <h2>¿Cuánto necesitas ganar?</h2>
+      <p>Sé realista. Incluye todo lo que necesitas para vivir y operar tu negocio.</p>
+    </div>
+
+    <div class="field">
+      <label>Salario neto mensual deseado <span class="hint">(lo que quieres llevarte a casa)</span></label>
+      <div class="input-prefix">
+        <span class="prefix" id="currencySymbol">€</span>
+        <input type="number" id="salary" placeholder="2000" min="500" max="20000" value="2000">
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label>Gastos fijos mensuales</label>
+        <div class="input-prefix">
+          <span class="prefix" id="currencySymbol2">€</span>
+          <input type="number" id="expenses" placeholder="600" min="0" value="600">
+        </div>
+      </div>
+      <div class="field">
+        <label>Margen de beneficio</label>
+        <div class="input-prefix">
+          <span class="prefix">%</span>
+          <input type="number" id="margin" placeholder="15" min="0" max="100" value="15">
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      💡 Gastos fijos = cuota de autónomo/IMSS + software + internet + gestoría + formación. En España suma al menos 300€ de cuota RETA.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(0)">← Volver</button>
+      <button class="btn btn-primary" onclick="goStep(2)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Horas de trabajo -->
+  <div class="step-panel" id="step2">
+    <div class="step-header">
+      <p class="step-number">Paso 3 de 4</p>
+      <h2>¿Cómo organizas tu tiempo?</h2>
+      <p>El tiempo no facturable (reuniones, emails, ventas) es el error más común al calcular tarifas.</p>
+    </div>
+
+    <div class="field">
+      <div class="range-field">
+        <div class="range-header">
+          <label>Horas de trabajo al día</label>
+          <span class="range-value" id="hoursVal">8h</span>
+        </div>
+        <input type="range" id="hoursDay" min="4" max="12" value="8" step="0.5"
+          oninput="document.getElementById('hoursVal').textContent = this.value + 'h'">
+        <div class="range-labels"><span>4h</span><span>12h</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="range-field">
+        <div class="range-header">
+          <label>Días de trabajo a la semana</label>
+          <span class="range-value" id="daysVal">5 días</span>
+        </div>
+        <input type="range" id="daysWeek" min="3" max="6" value="5" step="1"
+          oninput="document.getElementById('daysVal').textContent = this.value + ' días'">
+        <div class="range-labels"><span>3</span><span>6</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="range-field">
+        <div class="range-header">
+          <label>Tiempo NO facturable (reuniones, ventas, admin)</label>
+          <span class="range-value" id="nfVal">30%</span>
+        </div>
+        <input type="range" id="nonFacturable" min="10" max="60" value="30" step="5"
+          oninput="document.getElementById('nfVal').textContent = this.value + '%'">
+        <div class="range-labels"><span>10%</span><span>60%</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Semanas de vacaciones al año <span class="hint">(incluyendo festivos)</span></label>
+      <div class="input-prefix">
+        <input type="number" id="vacations" placeholder="4" min="0" max="12" value="4" style="padding-left:16px">
+      </div>
+    </div>
+
+    <div class="info-box">
+      📊 La media real de tiempo facturable entre freelancers es del 55-65%. Si estás empezando, pon un 40-50%.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(1)">← Volver</button>
+      <button class="btn btn-primary" onclick="goStep(3)">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Experiencia -->
+  <div class="step-panel" id="step3">
+    <div class="step-header">
+      <p class="step-number">Paso 4 de 4</p>
+      <h2>¿Cuál es tu nivel de experiencia?</h2>
+      <p>La experiencia y especialización justifican un multiplicador sobre la tarifa mínima.</p>
+    </div>
+
+    <div class="field">
+      <div class="range-field">
+        <div class="range-header">
+          <label>Años de experiencia profesional</label>
+          <span class="range-value" id="expVal">3 años</span>
+        </div>
+        <input type="range" id="experience" min="0" max="20" value="3" step="1"
+          oninput="updateExpLabel(this.value)">
+        <div class="range-labels"><span>Júnior</span><span>Senior</span></div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:8px">
+      <div class="range-field">
+        <div class="range-header">
+          <label>¿Tienes especialización o nicho concreto?</label>
+          <span class="range-value" id="specVal">Sí</span>
+        </div>
+        <input type="range" id="specialization" min="0" max="2" value="1" step="1"
+          oninput="updateSpecLabel(this.value)">
+        <div class="range-labels"><span>Generalista</span><span>Muy especializado</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(2)">← Volver</button>
+      <button class="btn btn-primary" onclick="calculate()">Calcular mi tarifa ✦</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <div class="result-hero">
+      <p class="result-label">Tu tarifa recomendada por hora</p>
+      <div class="result-rate" id="rateDisplay">—</div>
+      <p class="result-period" id="periodLabel">por hora · para alcanzar tu objetivo</p>
+      <div class="result-range">
+        <div class="range-pill min"><span class="pill-label">Mínima</span><span class="pill-val" id="rateMin">—</span></div>
+        <div class="range-pill rec"><span class="pill-label">Recomendada</span><span class="pill-val" id="rateRec">—</span></div>
+        <div class="range-pill max"><span class="pill-label">Senior</span><span class="pill-val" id="rateMax">—</span></div>
+      </div>
+    </div>
+
+    <div id="alertBox"></div>
+
+    <div class="result-cards">
+      <div class="result-card">
+        <div class="card-label">Facturación mensual necesaria</div>
+        <div class="card-value" id="monthlyBilling">—</div>
+        <div class="card-sub">Para cubrir todo y llegar a tu objetivo</div>
+      </div>
+      <div class="result-card">
+        <div class="card-label">Horas facturables al mes</div>
+        <div class="card-value" id="billableHours">—</div>
+        <div class="card-sub">Excluyendo tiempo no facturable</div>
+      </div>
+      <div class="result-card">
+        <div class="card-label">Precio por proyecto (40h)</div>
+        <div class="card-value" id="projectPrice">—</div>
+        <div class="card-sub">Estimación para un proyecto mediano</div>
+      </div>
+      <div class="result-card">
+        <div class="card-label">Precio por día (jornada)</div>
+        <div class="card-value" id="dayRate">—</div>
+        <div class="card-sub">Tarifa diaria facturable</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-title">Desglose del cálculo</div>
+      <div class="breakdown-row"><span class="label">Salario neto deseado</span><span class="val" id="bSalary">—</span></div>
+      <div class="breakdown-row"><span class="label">Gastos fijos mensuales</span><span class="val" id="bExpenses">—</span></div>
+      <div class="breakdown-row"><span class="label">Margen de beneficio</span><span class="val" id="bMargin">—</span></div>
+      <div class="breakdown-row"><span class="label">Horas facturables al mes</span><span class="val" id="bHours">—</span></div>
+      <div class="breakdown-row total"><span class="label">→ Tarifa mínima por hora</span><span class="val" id="bMin">—</span></div>
+      <div class="breakdown-row total"><span class="label">→ Tarifa recomendada (con experiencia)</span><span class="val" id="bRec">—</span></div>
+    </div>
+
+    <div class="sector-compare">
+      <h3>Tu tarifa vs el mercado de tu sector</h3>
+      <div id="compareChart"></div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Guarda tu informe en PDF</h3>
+      <p>Incluye tu desglose completo, comparativa sectorial y checklist de precios para clientes.</p>
+      <div class="cta-features">
+        <span class="cta-feature">PDF profesional descargable</span>
+        <span class="cta-feature">Historial de cálculos</span>
+        <span class="cta-feature">Calculadora de proyectos</span>
+      </div>
+      <div class="email-row">
+        <input type="email" id="emailInput" placeholder="tu@email.com">
+        <button class="btn-cta" onclick="submitEmail()">Enviarme el PDF</button>
+      </div>
+      <p style="font-size:0.72rem;color:var(--muted);margin-top:12px;">Sin spam. Solo tu informe.</p>
+    </div>
+
+    <div class="recalculate">
+      <button onclick="resetCalculator()">← Recalcular con otros datos</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 TarifaFreelance.es — Gratis, siempre</span>
+  <div style="display:flex;gap:20px">
+    <a href="#">Aviso legal</a>
+    <a href="#">Privacidad</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+<script>
+  // STATE
+  const state = {
+    country: { code: 'es', tax: 21, irpf: 15, cuota: 300, currency: '€', symbol: '€' },
+    sector: { name: 'Desarrollo web', avg: 45, min: 25, max: 90 }
+  };
+
+  const currencies = {
+    es: '€', mx: '$', ar: '$', co: '$', cl: '$', other: '$'
+  };
+
+  // COUNTRY
+  function selectCountry(btn) {
+    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.country = {
+      code: btn.dataset.country,
+      tax: parseFloat(btn.dataset.tax),
+      irpf: parseFloat(btn.dataset.irpf),
+      cuota: parseFloat(btn.dataset.cuota),
+      currency: currencies[btn.dataset.country] || '$',
+      symbol: currencies[btn.dataset.country] || '$'
+    };
+    const sym = state.country.symbol;
+    document.getElementById('currencySymbol').textContent = sym;
+    document.getElementById('currencySymbol2').textContent = sym;
+  }
+
+  // SECTOR
+  function selectSector(btn) {
+    document.querySelectorAll('.sector-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.sector = {
+      name: btn.textContent.trim().replace(/^./, '').trim(),
+      avg: parseFloat(btn.dataset.avg),
+      min: parseFloat(btn.dataset.min),
+      max: parseFloat(btn.dataset.max)
+    };
+  }
+
+  // EXPERIENCE LABELS
+  function updateExpLabel(v) {
+    const labels = { 0: '< 1 año', 1: '1 año', 2: '2 años', 3: '3 años', 5: '5 años', 7: '7 años', 10: '10 años', 15: '15 años', 20: '20+ años' };
+    const closest = Object.keys(labels).reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+    document.getElementById('expVal').textContent = labels[closest] || v + ' años';
+  }
+
+  function updateSpecLabel(v) {
+    const labels = ['Generalista', 'Especializado', 'Muy especializado'];
+    document.getElementById('specVal').textContent = labels[v];
+  }
+
+  // STEP NAVIGATION
+  function goStep(n) {
+    document.querySelectorAll('.step-panel').forEach((p, i) => {
+      p.classList.toggle('active', i === n);
+    });
+    document.querySelectorAll('.step-dot').forEach((d, i) => {
+      d.classList.remove('active', 'done');
+      if (i < n) d.classList.add('done');
+      if (i === n) d.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // FORMAT CURRENCY
+  function fmt(n) {
+    return state.country.symbol + Math.round(n).toLocaleString('es-ES');
+  }
+
+  // CALCULATE
+  function calculate() {
+    const salary = parseFloat(document.getElementById('salary').value) || 2000;
+    const expenses = parseFloat(document.getElementById('expenses').value) || 600;
+    const margin = parseFloat(document.getElementById('margin').value) / 100 || 0.15;
+    const hoursDay = parseFloat(document.getElementById('hoursDay').value) || 8;
+    const daysWeek = parseFloat(document.getElementById('daysWeek').value) || 5;
+    const nonFact = parseFloat(document.getElementById('nonFacturable').value) / 100 || 0.30;
+    const vacWeeks = parseFloat(document.getElementById('vacations').value) || 4;
+    const experience = parseFloat(document.getElementById('experience').value) || 3;
+    const specialization = parseFloat(document.getElementById('specialization').value) || 1;
+
+    // Weeks worked per year
+    const weeksWorked = 52 - vacWeeks;
+    const workingDaysMonth = (weeksWorked * daysWeek) / 12;
+    const totalHoursMonth = workingDaysMonth * hoursDay;
+    const billableHours = totalHoursMonth * (1 - nonFact);
+
+    // Total cost to cover
+    const totalMonthly = salary + expenses + state.country.cuota;
+    const withMargin = totalMonthly * (1 + margin);
+
+    // Base rate (minimum)
+    const rateMin = withMargin / billableHours;
+
+    // Experience multiplier
+    let expMult = 1;
+    if (experience <= 1) expMult = 1.0;
+    else if (experience <= 3) expMult = 1.1;
+    else if (experience <= 7) expMult = 1.25;
+    else if (experience <= 12) expMult = 1.45;
+    else expMult = 1.6;
+
+    // Specialization multiplier
+    const specMult = [1.0, 1.1, 1.25][specialization] || 1.0;
+
+    const rateRec = rateMin * expMult * specMult;
+    const rateSenior = state.sector.max;
+
+    // Day rate
+    const billableHoursDay = hoursDay * (1 - nonFact);
+    const dayRate = rateRec * billableHoursDay;
+    const projectPrice = rateRec * 40;
+    const monthlyBilling = rateRec * billableHours;
+
+    // DISPLAY
+    document.getElementById('rateDisplay').textContent = fmt(rateRec) + '/h';
+    document.getElementById('rateMin').textContent = fmt(rateMin) + '/h';
+    document.getElementById('rateRec').textContent = fmt(rateRec) + '/h';
+    document.getElementById('rateMax').textContent = fmt(rateSenior) + '/h';
+    document.getElementById('monthlyBilling').textContent = fmt(monthlyBilling);
+    document.getElementById('billableHours').textContent = Math.round(billableHours) + 'h';
+    document.getElementById('projectPrice').textContent = fmt(projectPrice);
+    document.getElementById('dayRate').textContent = fmt(dayRate);
+
+    // Breakdown
+    document.getElementById('bSalary').textContent = fmt(salary) + '/mes';
+    document.getElementById('bExpenses').textContent = fmt(expenses + state.country.cuota) + '/mes';
+    document.getElementById('bMargin').textContent = (margin * 100) + '%';
+    document.getElementById('bHours').textContent = Math.round(billableHours) + 'h/mes';
+    document.getElementById('bMin').textContent = fmt(rateMin) + '/h';
+    document.getElementById('bRec').textContent = fmt(rateRec) + '/h';
+
+    // Alert
+    const alertBox = document.getElementById('alertBox');
+    if (rateRec < state.sector.min) {
+      alertBox.innerHTML = `<div class="alert warning"><span class="alert-icon">⚠️</span><span>Tu tarifa calculada está <strong>por debajo del mínimo de mercado</strong> para tu sector (${fmt(state.sector.min)}/h). Revisa tus gastos o ajusta tus expectativas salariales.</span></div>`;
+    } else if (rateRec > state.sector.avg * 1.2) {
+      alertBox.innerHTML = `<div class="alert success"><span class="alert-icon">🚀</span><span>Tu tarifa está <strong>por encima de la media</strong> del sector. Asegúrate de que tu propuesta de valor justifique este precio.</span></div>`;
+    } else {
+      alertBox.innerHTML = `<div class="alert info"><span class="alert-icon">✓</span><span>Tu tarifa está en un <strong>rango competitivo</strong> para tu sector y nivel de experiencia. ¡Buen punto de partida!</span></div>`;
+    }
+
+    // Compare chart
+    const maxVal = Math.max(state.sector.max, rateRec) * 1.1;
+    const chart = document.getElementById('compareChart');
+    chart.innerHTML = `
+      ${bar('Tu tarifa', rateRec, maxVal, 'yours')}
+      ${bar('Mínimo sector', state.sector.min, maxVal, 'low')}
+      ${bar('Media sector', state.sector.avg, maxVal, 'mid')}
+      ${bar('Senior / top', state.sector.max, maxVal, 'high')}
+    `;
+
+    // Show results
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('stepNav').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function bar(label, value, maxVal, cls) {
+    const pct = Math.min((value / maxVal) * 100, 100);
+    return `
+      <div class="compare-bar-wrap">
+        <div class="compare-bar-label">
+          <span class="sector-name">${label}</span>
+          <span class="sector-rate">${fmt(value)}/h</span>
+        </div>
+        <div class="compare-bar-bg">
+          <div class="compare-bar-fill ${cls}" style="width:0%" data-target="${pct}"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Animate bars on result show
+  const observer = new MutationObserver(() => {
+    if (document.getElementById('results').style.display === 'block') {
+      setTimeout(() => {
+        document.querySelectorAll('.compare-bar-fill').forEach(el => {
+          el.style.width = el.dataset.target + '%';
+        });
+      }, 100);
+    }
+  });
+  observer.observe(document.getElementById('results'), { attributes: true, attributeFilter: ['style'] });
+
+  // EMAIL SUBMIT
+  function submitEmail() {
+    const email = document.getElementById('emailInput').value;
+    if (!email || !email.includes('@')) {
+      alert('Por favor, introduce un email válido.');
+      return;
+    }
+    // Aquí conectarás con tu backend/email service
+    const btn = document.querySelector('.btn-cta');
+    btn.textContent = '✓ ¡Enviado!';
+    btn.style.background = 'var(--success)';
+    btn.disabled = true;
+    document.getElementById('emailInput').disabled = true;
+  }
+
+  // RESET
+  function resetCalculator() {
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('stepNav').style.display = 'flex';
+    goStep(0);
+  }
+</script>
+</body>
+</html>
